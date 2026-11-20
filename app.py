@@ -43,7 +43,7 @@ def handle_api_route(path: str, query: Dict[str, list[str]], headers: Dict[str, 
         return 200, {
             "status": "online",
             "service": "Quant Volatility Surface & Greeks API",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "author": "Ayush Kandwal (@Sunzzx) // AI & Quant Researcher",
             "endpoints": [
                 "/api/v1/greeks",

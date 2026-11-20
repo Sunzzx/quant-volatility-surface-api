@@ -10,3 +10,4 @@ from app import StandaloneRequestHandler
 
 class handler(StandaloneRequestHandler):
     pass
+

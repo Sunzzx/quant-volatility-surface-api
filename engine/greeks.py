@@ -59,15 +59,26 @@ def calculate_all_greeks(S: float, K: float, T: float, r: float, q: float, sigma
     is_call = (option_type.lower() == "call")
     if T <= 0.0001 or sigma <= 0.0001:
         price = max(0.0, S - K) if is_call else max(0.0, K - S)
+        # Keep key surface identical to the live path so API clients never KeyError.
         return {
             "price": round(price, 4),
             "delta": 1.0 if (is_call and S > K) else (-1.0 if (not is_call and S < K) else 0.0),
             "gamma": 0.0,
             "vega": 0.0,
+            "vega_raw": 0.0,
             "theta": 0.0,
             "rho": 0.0,
             "vanna": 0.0,
-            "volga": 0.0
+            "volga": 0.0,
+            "parameters": {
+                "spot": S,
+                "strike": K,
+                "time_to_maturity": T,
+                "risk_free_rate": r,
+                "dividend_yield": q,
+                "volatility": sigma,
+                "option_type": option_type,
+            },
         }
 
     d1, d2 = calculate_d1_d2(S, K, T, r, q, sigma)
