@@ -144,6 +144,19 @@ class StandaloneRequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # Suppress default noisy access logs
 
+    def do_HEAD(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        query = urllib.parse.parse_qs(parsed.query)
+        headers = {k: v for k, v in self.headers.items()}
+        client_ip = self.client_address[0] if self.client_address else "127.0.0.1"
+
+        status, _ = handle_api_route(path, query, headers, {}, client_ip)
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
