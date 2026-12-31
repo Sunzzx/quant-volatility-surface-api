@@ -40,9 +40,23 @@ def handle_api_route(path: str, query: Dict[str, list[str]], headers: Dict[str, 
 
     # 1. Root / Health
     if path in ("/", "/health", "/api/v1/health"):
+        service_name = "Quant Volatility Surface & Greeks API"
+        canonical_url = "https://quant-volatility-surface-api.vercel.app/"
+        description = "API for quant volatility surfaces, Greeks, and Heston pricing."
+
+        # Provide structured web metadata for crawlers (JSON-only deployment).
+        web_application_jsonld = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": service_name,
+            "url": canonical_url,
+            "description": description,
+            "applicationCategory": "FinanceAPI"
+        }
+
         return 200, {
             "status": "online",
-            "service": "Quant Volatility Surface & Greeks API",
+            "service": service_name,
             "version": "1.1.0",
             "author": "Ayush Kandwal (@Sunzzx) // AI & Quant Researcher",
             "endpoints": [
@@ -52,7 +66,24 @@ def handle_api_route(path: str, query: Dict[str, list[str]], headers: Dict[str, 
                 "/api/v1/heston/surface"
             ],
             "auth_tier": meta.get("tier", "UNKNOWN"),
-            "documentation": "/openapi.json"
+            "documentation": "/openapi.json",
+            "seo": {
+                "canonical": canonical_url,
+                "description": description,
+                "og": {
+                    "title": service_name,
+                    "description": description,
+                    "type": "website",
+                    "url": canonical_url
+                },
+                "twitter": {
+                    "card": "summary",
+                    "title": service_name,
+                    "description": description,
+                    "site": "@Sunzzx"
+                }
+            },
+            "web_application_jsonld": web_application_jsonld
         }
 
     # 2. Black-Scholes Greeks Surface
